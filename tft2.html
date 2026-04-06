@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFT Item Combiner - Tra Cứu Ghép Đồ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+        .hidden { display:none; }
+        .item-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .item-card:hover {
+            transform: scale(1.05);
+            background-color: #1e293b;
+            border-color: #475569;
+        }
+        .item-card.active {
+            border-color: #38bdf8;
+            background-color: #1e293b;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+        }
+        .result-box {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        .item-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            pointer-events: none; 
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-4 md:p-8 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black">
+
+<!-- LOGIN PAGE -->
+<div id="login-page" class="flex items-center justify-center min-h-screen">
+    <div class="bg-slate-900/40 backdrop-blur-md p-8 rounded-3xl border border-slate-800 shadow-xl w-full max-w-md">
+        <h2 class="text-2xl font-bold mb-6 text-center">Đăng nhập</h2>
+
+        <input id="name" type="text" placeholder="Tên"
+            class="w-full p-3 mb-4 rounded bg-slate-800 border border-slate-700 text-white">
+
+        <input id="dob" type="date"
+            class="w-full p-3 mb-6 rounded bg-slate-800 border border-slate-700 text-white">
+
+        <button onclick="login()"
+            class="w-full bg-sky-500 hover:bg-sky-600 p-3 rounded font-bold">
+            Vào web
+        </button>
+    </div>
+</div>
+
+<!-- APP GỐC -->
+<div id="app" class="hidden">
+
+<div class="max-w-4xl mx-auto">
+<!-- Header -->
+<header class="text-center mb-12">
+<h1 class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-500 mb-3 uppercase tracking-tighter">
+TFT Crafter Pro
+</h1>
+<p class="text-slate-400 font-medium">Khám phá sức mạnh từ những sự kết hợp hoàn hảo</p>
+</header>
+
+<!-- ⚠️ TỪ ĐÂY GIỮ NGUYÊN 100% CODE CỦA BẠN -->
+ <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFT Item Combiner - Tra Cứu Ghép Đồ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+        .item-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .item-card:hover {
+            transform: scale(1.05);
+            background-color: #1e293b;
+            border-color: #475569;
+        }
+        .item-card.active {
+            border-color: #38bdf8;
+            background-color: #1e293b;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+        }
+        .result-box {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        .item-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            pointer-events: none; 
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black">
+    <div class="max-w-4xl mx-auto">
+        
+
+        <!-- Selection Area -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <!-- Slot 1 -->
+            <div class="bg-slate-900/40 backdrop-blur-md p-6 rounded-3xl border border-slate-800 shadow-xl">
+                <h2 class="text-sm font-bold text-sky-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-md bg-sky-500/20 flex items-center justify-center text-xs text-sky-400">01</span>
+                    Mảnh Trang Bị A
+                </h2>
+                <div id="slot1-display" class="w-24 h-24 mx-auto mb-8 bg-black/40 rounded-2xl border-2 border-dashed border-slate-700 flex items-center justify-center text-slate-600 transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </div>
+                <div class="grid grid-cols-4 gap-3" id="list1"></div>
+            </div>
+
+            <!-- Slot 2 -->
+            <div class="bg-slate-900/40 backdrop-blur-md p-6 rounded-3xl border border-slate-800 shadow-xl">
+                <h2 class="text-sm font-bold text-indigo-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-md bg-indigo-500/20 flex items-center justify-center text-xs text-indigo-400">02</span>
+                    Mảnh Trang Bị B
+                </h2>
+                <div id="slot2-display" class="w-24 h-24 mx-auto mb-8 bg-black/40 rounded-2xl border-2 border-dashed border-slate-700 flex items-center justify-center text-slate-600 transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </div>
+                <div class="grid grid-cols-4 gap-3" id="list2"></div>
+            </div>
+        </div>
+
+        <!-- Result Area -->
+        <div id="result-container" class="hidden">
+            <div class="result-box p-8 rounded-[2rem] animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-sky-500 to-indigo-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                        <div id="result-img-wrapper" class="relative w-40 h-40 bg-slate-950 rounded-2xl border-2 border-slate-700 p-1 flex items-center justify-center overflow-hidden">
+                            <!-- Image will be injected here -->
+                        </div>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="mb-2">
+                            <span class="text-xs font-bold text-sky-400 bg-sky-400/10 px-3 py-1 rounded-full uppercase tracking-wider">Trang bị hoàn chỉnh</span>
+                        </div>
+                        <h3 id="result-name" class="text-4xl font-black text-white mb-4 tracking-tight">Tên trang bị</h3>
+                        <p id="result-desc" class="text-slate-400 leading-relaxed text-lg mb-6">Mô tả trang bị.</p>
+                        <div id="stat-tag" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-xl text-slate-200 font-semibold text-sm">Chỉ số</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="text-center py-20 border-2 border-dashed border-slate-800 rounded-[2rem]">
+            <div class="inline-flex p-4 rounded-full bg-slate-900 mb-4 text-slate-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <p class="text-slate-500 font-medium text-lg">Chọn hai mảnh trang bị để rèn vật phẩm</p>
+        </div>
+    </div>
+
+    <script>
+        const baseItems = [
+            { id: 'sword', name: 'Kiếm B.F' },
+            { id: 'vest', name: 'Giáp Lưới' },
+            { id: 'cloak', name: 'Áo Choàng' },
+            { id: 'rod', name: 'Gậy Quá Khổ' },
+            { id: 'tear', name: 'Nước Mắt' },
+            { id: 'bow', name: 'Cung Gỗ' },
+            { id: 'glove', name: 'Găng Đấu Tập' },
+            { id: 'belt', name: 'Đai Khổng Lồ' }
+        ];
+
+        // Công thức ghép đồ chuẩn TFT
+        const recipes = {
+            'sword-sword': { id: 'deathblade', name: 'Kiếm Tử Thần', desc: 'Nhận thêm một lượng lớn SMCK.', stat: '+66% SMCK' },
+            'sword-vest': { id: 'shadow-cloak', name: 'Áo Choàng Bóng Đêm', desc: 'Khi xuống dưới 60% máu, thoáng chốc trở nên không thể bị chỉ định.', stat: 'Bảo hiểm' },
+            'sword-cloak': { id: 'bloodthirster', name: 'Huyết Kiếm', desc: '20% Hút máu toàn phần. Nhận lá chắn theo % máu khi thấp máu.', stat: '+20% Hút máu' },
+            'sword-rod': { id: 'hextech', name: 'Kiếm Súng Hextech', desc: 'Hồi máu cho bản thân và đồng minh thấp máu nhất.', stat: '+22% Hút máu' },
+            'sword-tear': { id: 'shojin', name: 'Ngọn Giáo Shojin', desc: 'Đòn đánh hồi thêm mana.', stat: '+15 Mana/Đòn đánh' },
+            'sword-bow': { id: 'giantslayer', name: 'Diệt Khổng Lồ', desc: 'Tăng sát thương lên kẻ địch có nhiều máu.', stat: '+25% Sát thương' },
+            'sword-glove': { id: 'infinity', name: 'Vô Cực Kiếm', desc: 'Sát thương vật lý từ kỹ năng có thể chí mạng.', stat: '+Chí mạng' },
+            'sword-belt': { id: 'zeke', name: 'Móng Vuốt Sterak', desc: 'Tăng mạnh AD và Máu khi máu xuống thấp.', stat: '+AD/Máu' },
+            
+            'vest-vest': { id: 'bramble', name: 'Giáp Gai', desc: 'Nhận thêm Giáp và phản lại sát thương đòn đánh.', stat: '+70 Giáp' },
+            'vest-cloak': { id: 'gargoyle', name: 'Thú Tượng Thạch Giáp', desc: 'Tăng Giáp và Kháng phép theo mỗi kẻ địch nhắm vào bản thân.', stat: '+Giáp/KP' },
+            'vest-belt': { id: 'sunfire', name: 'Áo Choàng Lửa', desc: 'Thiêu đốt kẻ địch xung quanh mỗi 2 giây.', stat: '+Máu/Giáp' },
+            'vest-tear': { id: 'frozenheart', name: 'Lời Thề Hộ Vệ', desc: 'Tăng mana khởi đầu và nhận lá chắn cho đồng minh.', stat: '+Mana' },
+            'vest-bow': { id: 'titans', name: 'Quyền Năng Khổng Lồ', desc: 'Tăng SMCK và SMPT mỗi khi tấn công hoặc nhận sát thương.', stat: '+Chỉ số' },
+            'vest-glove': { id: 'protector', name: 'Trái Tim Khổng Thần', desc: 'Giảm sát thương nhận vào.', stat: 'Giảm ST' },
+            'vest-rod': { id: 'crown', name: 'Vương Miện Suy Vong', desc: 'Bắt đầu giao tranh với lá chắn lớn.', stat: '+Lá chắn' },
+            'vest-sword': { id: 'shadow-cloak', name: 'Áo Choàng Bóng Đêm', desc: 'Khi xuống dưới 60% máu, thoáng chốc trở nên không thể bị chỉ định.', stat: 'Bảo hiểm' },
+
+            'rod-sword': { id: 'hextech', name: 'Kiếm Súng Hextech', desc: 'Hồi máu cho bản thân và đồng minh thấp máu nhất.', stat: '+22% Hút máu' },
+            'rod-rod': { id: 'rabadon', name: 'Mũ Phù Thủy Rabadon', desc: 'Tăng cực nhiều Sức mạnh Phép thuật.', stat: '+70 SMPT' },
+            'rod-tear': { id: 'archangel', name: 'Quyền Trượng Thiên Thần', desc: 'Tăng SMPT mỗi 5 giây trong giao tranh.', stat: '+SMPT/5s' },
+            'rod-cloak': { id: 'spark', name: 'Nỏ Sét', desc: 'Giảm Kháng phép kẻ địch xung quanh và giật sét khi chúng dùng chiêu.', stat: '-50% Kháng phép' },
+            'rod-bow': { id: 'guinsoo', name: 'Cuồng Đao Guinsoo', desc: 'Đòn đánh tăng tốc độ đánh không giới hạn.', stat: '+5% Tốc độ' },
+            'rod-glove': { id: 'jeweled', name: 'Găng Bảo Thạch', desc: 'Sát thương phép từ kỹ năng có thể chí mạng.', stat: '+AP/Chí mạng' },
+            'rod-belt': { id: 'morello', name: 'Quỷ Thư Morello', desc: 'Kỹ năng thiêu đốt và giảm hồi máu kẻ địch.', stat: '+AP/Máu' },
+            'rod-vest': { id: 'crown', name: 'Vương Miện Suy Vong', desc: 'Bắt đầu giao tranh với lá chắn lớn.', stat: '+Lá chắn' },
+
+            'tear-vest': { id: 'frozenheart', name: 'Lời Thề Hộ Vệ', desc: 'Tăng mana khởi đầu và nhận lá chắn cho đồng minh.', stat: '+Mana' },            
+            'tear-tear': { id: 'bluebuff', name: 'Bùa Xanh', desc: 'Giảm năng lượng tối đa và hồi mana sau khi dùng chiêu.', stat: 'Hồi Mana' },
+            'tear-cloak': { id: 'chalice', name: 'JakSho', desc: 'Nhận chỉ số phòng thủ hoặc SMPT tùy vào vị trí.', stat: 'Đa dụng' },
+            'tear-bow': { id: 'statikk', name: 'Dao Điện Statikk', desc: 'Mỗi đòn đánh thứ 3 giật sét và giảm kháng phép địch.', stat: 'Giảm KP' },
+            'tear-glove': { id: 'handofjustice', name: 'Bàn Tay Công Lý', desc: 'Nhận SMCK/SMPT hoặc Hút máu toàn phần.', stat: '+Chỉ số' },
+            'tear-belt': { id: 'redemption', name: 'Dây Chuyền Chuộc Tội', desc: 'Hồi máu và giảm sát thương diện rộng cho đồng minh.', stat: '+Hồi máu' },
+            'tear-sword': { id: 'shojin', name: 'Ngọn Giáo Shojin', desc: 'Đòn đánh hồi thêm mana.', stat: '+15 Mana/Đòn đánh' },
+            'tear-rod': { id: 'archangel', name: 'Quyền Trượng Thiên Thần', desc: 'Tăng SMPT mỗi 5 giây trong giao tranh.', stat: '+SMPT/5s' },
+           
+            'cloak-cloak': { id: 'dragonclaw', name: 'Vuốt Rồng', desc: 'Tăng mạnh Kháng phép và hồi máu mỗi 2 giây.', stat: '+KP' },
+            'cloak-bow': { id: 'runaan', name: 'Cuồng Cung Runaan', desc: 'Đòn đánh bắn thêm một tia phụ gây sát thương.', stat: '+AD' },
+            'cloak-glove': { id: 'mercurial', name: 'Áo Choàng Thủy Ngân', desc: 'Miễn nhiễm khống chế trong 15 giây đầu giao tranh.', stat: '+Tốc đánh' },
+            'cloak-belt': { id: 'zephyr', name: 'Áo Choàng Ám Ảnh', desc: 'Giảm giáp và kháng phép diện rộng (nếu là vật phẩm hỗ trợ).', stat: 'Giảm Thủ' },
+            'cloak-sword': { id: 'bloodthirster', name: 'Huyết Kiếm', desc: '20% Hút máu toàn phần. Nhận lá chắn theo % máu khi thấp máu.', stat: '+20% Hút máu' },
+            'cloak-vest': { id: 'gargoyle', name: 'Thú Tượng Thạch Giáp', desc: 'Tăng Giáp và Kháng phép theo mỗi kẻ địch nhắm vào bản thân.', stat: '+Giáp/KP' },
+            'cloak-rod': { id: 'spark', name: 'Nỏ Sét', desc: 'Giảm Kháng phép kẻ địch xung quanh và giật sét khi chúng dùng chiêu.', stat: '-50% Kháng phép' },
+            'cloak-tear': { id: 'chalice', name: 'JakSho', desc: 'Nhận chỉ số phòng thủ hoặc SMPT tùy vào vị trí.', stat: 'Đa dụng' },
+
+            'bow-bow': { id: 'rapidfire', name: 'Bùa Đỏ', desc: 'Đòn đánh thiêu đốt và gây vết thương sâu.', stat: 'Thiêu đốt' },
+            'bow-glove': { id: 'lastwhisper', name: 'Cung Xanh', desc: 'Sát thương vật lý giảm Giáp mục tiêu.', stat: 'Giảm Giáp' },
+            'bow-belt': { id: 'zzrot', name: 'Nanh Nashor', desc: 'Sau khi tung chiêu, tăng mạnh tốc độ đánh.', stat: '+Tốc đánh' },
+            'bow-sword': { id: 'giantslayer', name: 'Diệt Khổng Lồ', desc: 'Tăng sát thương lên kẻ địch có nhiều máu.', stat: '+25% Sát thương' },
+            'bow-cloak': { id: 'runaan', name: 'Cuồng Cung Runaan', desc: 'Đòn đánh bắn thêm một tia phụ gây sát thương.', stat: '+AD' },
+            'bow-vest': { id: 'titans', name: 'Quyền Năng Khổng Lồ', desc: 'Tăng SMCK và SMPT mỗi khi tấn công hoặc nhận sát thương.', stat: '+Chỉ số' },
+            'bow-rod': { id: 'guinsoo', name: 'Cuồng Đao Guinsoo', desc: 'Đòn đánh tăng tốc độ đánh không giới hạn.', stat: '+5% Tốc độ' },
+            'bow-tear': { id: 'statikk', name: 'Dao Điện Statikk', desc: 'Mỗi đòn đánh thứ 3 giật sét và giảm kháng phép địch.', stat: 'Giảm KP' },
+            
+            'glove-glove': { id: 'thief', name: 'Găng Tay Đạo Tặc', desc: 'Mỗi vòng đấu nhận 2 trang bị ngẫu nhiên.', stat: '+Chí mạng' },
+            'glove-belt': { id: 'trapclaw', name: 'Chùy Phản Kích', desc: 'Tăng sát thương lên kẻ địch có lá chắn.', stat: '+ST' },
+            'glove-sword': { id: 'infinity', name: 'Vô Cực Kiếm', desc: 'Sát thương vật lý từ kỹ năng có thể chí mạng.', stat: '+Chí mạng' },
+            'glove-vest': { id: 'protector', name: 'Trái Tim Khổng Thần', desc: 'Giảm sát thương nhận vào.', stat: 'Giảm ST' },
+            'glove-rod': { id: 'jeweled', name: 'Găng Bảo Thạch', desc: 'Sát thương phép từ kỹ năng có thể chí mạng.', stat: '+AP/Chí mạng' },
+            'glove-tear': { id: 'handofjustice', name: 'Bàn Tay Công Lý', desc: 'Nhận SMCK/SMPT hoặc Hút máu toàn phần.', stat: '+Chỉ số' },
+            'glove-cloak': { id: 'mercurial', name: 'Áo Choàng Thủy Ngân', desc: 'Miễn nhiễm khống chế trong 15 giây đầu giao tranh.', stat: '+Tốc đánh' },
+            'glove-bow': { id: 'lastwhisper', name: 'Cung Xanh', desc: 'Sát thương vật lý giảm Giáp mục tiêu.', stat: 'Giảm Giáp' },
+
+            'belt-sword': { id: 'zeke', name: 'Móng Vuốt Sterak', desc: 'Tăng mạnh AD và Máu khi máu xuống thấp.', stat: '+AD/Máu' },
+            'belt-belt':{id:'warmog', name:'Giap mau Warmog', desc:''},
+            'belt-vest': { id: 'sunfire', name: 'Áo Choàng Lửa', desc: 'Thiêu đốt kẻ địch xung quanh mỗi 2 giây.', stat: '+Máu/Giáp' },
+            'belt-rod': { id: 'morello', name: 'Quỷ Thư Morello', desc: 'Kỹ năng thiêu đốt và giảm hồi máu kẻ địch.', stat: '+AP/Máu' },
+            'belt-tear': { id: 'redemption', name: 'Dây Chuyền Chuộc Tội', desc: 'Hồi máu và giảm sát thương diện rộng cho đồng minh.', stat: '+Hồi máu' },
+            'belt-cloak': { id: 'zephyr', name: 'Áo Choàng Ám Ảnh', desc: 'Giảm giáp và kháng phép diện rộng (nếu là vật phẩm hỗ trợ).', stat: 'Giảm Thủ' },
+            'belt-bow': { id: 'zzrot', name: 'Nanh Nashor', desc: 'Sau khi tung chiêu, tăng mạnh tốc độ đánh.', stat: '+Tốc đánh' },
+            'belt-glove': { id: 'trapclaw', name: 'Chùy Phản Kích', desc: 'Tăng sát thương lên kẻ địch có lá chắn.', stat: '+ST' },
+
+        };
+
+        const getIcon = (id) => {
+            const images = {
+                'sword': 'BF.png', 
+                'vest': 'giáp.png', 
+                'cloak': 'váy.png', 
+                'rod': 'gậy.png', 
+                'tear': 'nước mắt.png', 
+                'bow': 'cung.png', 
+                'glove': 'găng1.png',
+                'belt': 'đai.png',
+                'deathblade': 'tử.png',
+                'shadow-cloak': 'choàng.png', 
+                'bloodthirster': 'huyết.png',
+                'hextech': 'kiếm súng.png',
+                'shojin': 'shojin.png', 
+                'giantslayer': 'diệt.png', 
+                'infinity': 'vô cực.png', 
+                'zeke': 'vuốt.png',
+                'bramble': 'giáp gay.png', 
+                'gargoyle': 'thú tượng.png', 
+                'sunfire': 'giáp lửa.png', 
+                'frozenheart': 'băng.png', 
+                'titans': 'quyền năng.png', 'protector': 'khổng thần.png', 'warmog': 'giáp máu.png', 'rabadon': 'mũ.png', 
+                'archangel': 'trượng.png', 'spark': 'nỏ seg.png', 'guinsoo': 'cuồng.png', 'jeweled': 'crit phép.png', 
+                'morello': 'quỷ thư.png', 'bluebuff': 'xanh.png', 'chalice': 'jaksho.png', 'statikk': 'hư vô.png', 
+                'handofjustice': 'găng.png', 'redemption': 'tlinh.png', 'dragonclaw': 'vuốt rồng.png', 'runaan': 'móc.png', 
+                'mercurial': 'giải.png', 'zephyr': 'vai.png', 'rapidfire': 'đỏ.png', 'lastwhisper': 'cung xanh.png', 
+                'zzrot': 'nanh.png', 'thief': 'bốc.png', 'trapclaw': 'chùy.png', 'crown': 'VMSV.png'
+            };
+            const fileName = images[id];
+            return fileName ? `<img src="${fileName}" class="item-img" onerror="this.parentElement.innerHTML='📦'">` : '📦';
+        };
+
+        let s1 = null; 
+        let s2 = null;
+
+        function init() {
+            const l1 = document.getElementById('list1');
+            const l2 = document.getElementById('list2');
+            l1.innerHTML = ''; l2.innerHTML = '';
+            baseItems.forEach(item => {
+                l1.appendChild(createEl(item, 1));
+                l2.appendChild(createEl(item, 2));
+            });
+        }
+
+        function createEl(item, slot) {
+            const d = document.createElement('div');
+            d.className = `item-card bg-slate-800/40 p-2 rounded-xl text-center flex flex-col items-center justify-center h-16`;
+            d.dataset.id = item.id;
+            d.innerHTML = getIcon(item.id);
+            d.onclick = () => {
+                if (slot === 1) {
+                    s1 = item.id;
+                    updateUI(1, item.id);
+                } else {
+                    s2 = item.id;
+                    updateUI(2, item.id);
+                }
+                // Highlight
+                d.parentElement.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+                d.classList.add('active');
+                renderResult();
+            };
+            return d;
+        }
+
+        function updateUI(slot, id) {
+            const disp = document.getElementById(`slot${slot}-display`);
+            disp.innerHTML = getIcon(id);
+            disp.classList.remove('border-dashed', 'border-slate-700', 'text-slate-600', 'bg-black/40');
+            const colorClass = slot === 1 ? 'border-sky-500 bg-sky-500/10' : 'border-indigo-500 bg-indigo-500/10';
+            disp.className = `w-24 h-24 mx-auto mb-8 rounded-2xl border-2 flex items-center justify-center p-2 shadow-lg transition-all ${colorClass}`;
+        }
+
+        function renderResult() {
+            if (!s1 || !s2) return;
+            const resContainer = document.getElementById('result-container');
+            const emptyState = document.getElementById('empty-state');
+            
+            // Sắp xếp ID để đảm bảo key luôn giống nhau bất kể thứ tự chọn
+            const key = [s1, s2].sort().join('-');
+            const data = recipes[key];
+
+            if (data) {
+                emptyState.classList.add('hidden');
+                resContainer.classList.remove('hidden');
+                document.getElementById('result-name').innerText = data.name;
+                document.getElementById('result-desc').innerText = data.desc;
+                document.getElementById('stat-tag').innerText = data.stat;
+                document.getElementById('result-img-wrapper').innerHTML = getIcon(data.id);
+            } else {
+                // Trường hợp không tìm thấy (đề phòng)
+                emptyState.classList.remove('hidden');
+                resContainer.classList.add('hidden');
+            }
+        }
+
+        window.onload = init;
+       function login() {
+    const name = document.getElementById("name").value.trim();
+    const dob = document.getElementById("dob").value;
+
+    if (!name || !dob) {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    const data = {
+        name: name,
+        dob: dob,
+        time: new Date().toLocaleString()
+    };
+
+    fetch("https://script.google.com/macros/s/AKfycbwIeaTWUF7Jc86Ut8ZIT9QUXuq8uvVndaFqiIypSdysFT4YBgph8MTqHJJiEYkN7GDP/exec", {
+        method: "POST",
+        mode: "no-cors", // ⚠️ BẮT BUỘC để tránh lỗi CORS
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    // chuyển trang
+    document.getElementById("login-page").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+}
+    </script>
+</body>
+</html>
